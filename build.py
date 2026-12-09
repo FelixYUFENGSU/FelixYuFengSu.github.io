@@ -225,6 +225,7 @@ def load_projects():
             "summary": meta.get("summary") or r["description"] or readme_summary(r["readme"]),
             "body": body,
             "href": f"/projects/{r['name']}/",
+            "topic": meta.get("topic", ""), "thumb": meta.get("thumb", ""), "blurb": meta.get("blurb", ""),
         })
 
     # Hand-written entries that aren't their own repo (e.g. the Fourier banner):
@@ -241,6 +242,7 @@ def load_projects():
             "summary": meta.get("summary", ""), "body": "", "href": meta["link"],
             "language": meta.get("language"), "topics": [], "homepage": "",
             "pushed": meta["date"], "external": True,
+            "topic": meta.get("topic", ""), "thumb": meta.get("thumb", ""), "blurb": meta.get("blurb", ""),
         })
 
     # One list, most recently updated first.
@@ -261,21 +263,26 @@ def meta_line(p):
 
 
 def repo_cards(projects):
+    """The Projects list: one row per project, newest first. A thumbnail on the
+    left; on the right a lead line (month · topic), the title and a one- or
+    two-line description. The whole row is the link."""
     if not projects:
         return '<p class="muted">More projects coming soon.</p>'
-    cards = []
+    rows = []
     for p in projects:
-        topics = "".join(f'<span class="topic">{t}</span>' for t in p["topics"])
-        summary = p["summary"] or '<span class="muted">Write-up coming soon.</span>'
-        # The whole card is clickable via the title link's stretched ::after, so
-        # other links (like "Live demo") can sit inside it without nesting <a> tags.
-        cards.append(
-            f'<div class="repo"><h3><a class="card-link" href="{p["href"]}">{p["title"]}</a></h3>'
-            f'<p>{summary}</p>'
-            + (f'<div class="topics">{topics}</div>' if topics else "")
-            + f'<div class="repo-meta">{meta_line(p)}<span class="links">Read more →</span></div></div>'
+        d = date.fromisoformat(p["pushed"])
+        lead = f"{d:%b} {d.year}" + (f' · {p["topic"]}' if p.get("topic") else "")
+        text = p.get("blurb") or p["summary"] or '<span class="muted">Write-up coming soon.</span>'
+        thumb = (f'<img src="{p["thumb"]}" alt="" loading="lazy">' if p.get("thumb")
+                 else f'<span class="initial">{p["title"][:1]}</span>')
+        demo = f' <a class="demo" href="{p["homepage"]}">Live demo</a>' if p.get("homepage") else ""
+        rows.append(
+            f'<div class="proj"><div class="thumb">{thumb}</div><div class="proj-text">'
+            f'<div class="proj-lead">{lead}{demo}</div>'
+            f'<h3><a class="card-link" href="{p["href"]}">{p["title"]}</a></h3>'
+            f'<p>{text}</p></div></div>'
         )
-    return "".join(cards)
+    return '<div class="projects">' + "".join(rows) + "</div>"
 
 
 def project_page(template, p):

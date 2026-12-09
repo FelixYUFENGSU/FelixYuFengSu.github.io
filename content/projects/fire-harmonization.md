@@ -1,6 +1,9 @@
 ---
 title: Fire Harmonization
 summary: Making wildfire measurements from two generations of satellites comparable, so the fire record can continue after MODIS shuts down. California, 2012–2020.
+topic: Remote sensing
+thumb: /projects/fire/thumb.png
+blurb: Making MODIS and VIIRS satellite fire records comparable, so the wildfire record outlives MODIS.
 ---
 For more than twenty years, a lot of what we know about wildfire activity has come from **MODIS**, an instrument on NASA's Aqua and Terra satellites. MODIS is being retired, and its successor, **VIIRS**, sees the ground in much finer detail: about 375 m pixels instead of about 1 km. That's better for spotting fires, but it means the two sensors don't report the same numbers for the same fire. Stitching their records together naively would create a fake jump in fire activity right at the handover.
 

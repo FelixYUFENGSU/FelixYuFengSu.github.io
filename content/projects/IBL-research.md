@@ -1,6 +1,9 @@
 ---
 title: Respiratory Neurophysiology (IBL)
 summary: Creating a machine learning model to fuse thermistor, airflow, and LFP recordings to track a mouse's breathing rhythm with IBL data.  
+topic: Neuroscience
+thumb: /projects/ibl/coherence.svg
+blurb: Fusing three breathing sensors to track a mouse's breathing rhythm and tell real pauses apart from movement.
 ---
 
 A mouse's breathing was recorded by three sensors at once: a **thermistor** (temperature of the air in the nose), an **airflow sensor**, and the **LFP** (local field potential, from an epidural array on the surface of the brain). Alongside them came **EMG** (muscle activity) and **video** of the animal. Every sensor sees breathing a little differently, and every sensor fails in its own way.

@@ -1,6 +1,9 @@
 ---
 title: Fisher Information for Fischer Random
 summary: How much of a chess result is decided before the first move? Newton's method, Fisher information and a collapsed Gibbs sampler on 1.2 million Lichess blitz games, comparing standard chess with Chess960.
+topic: Statistics
+thumb: /projects/chess960/thumb.png
+blurb: Does opening theory change who wins at chess, and are all 960 Chess960 starting positions equally fair?
 ---
 
 *Computational Statistics (NYU, Fall 2026), final project.*

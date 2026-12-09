@@ -1,6 +1,9 @@
 ---
 title: Chess Game Review
 summary: A move-by-move chess coach that runs full-strength Stockfish locally. It explains every move in plain English, names the opening as you go, and lets you step through the engine's best line on the board.
+topic: Web app
+thumb: /projects/chess/overview.jpg
+blurb: A chess coach running full-strength Stockfish that explains every move in plain English.
 ---
 After a game, I want to know more than "that was a blunder." I want to know *why*, what I should have played instead, and where the game left the opening I thought I was playing. This app is a local game review in the style of chess.com's: paste a game (or import one from chess.com or Lichess) and it walks you through every move.
 
