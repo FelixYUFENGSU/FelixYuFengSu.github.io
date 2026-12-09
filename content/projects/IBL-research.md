@@ -2,7 +2,6 @@
 title: Respiratory Neurophysiology (IBL)
 summary: Creating a machine learning model to fuse thermistor, airflow, and LFP recordings to track a mouse's breathing rhythm with IBL data.  
 topic: Neuroscience
-thumb: /projects/ibl/coherence.svg
 blurb: Fusing three breathing sensors to track a mouse's breathing rhythm and tell real pauses apart from movement.
 ---
 

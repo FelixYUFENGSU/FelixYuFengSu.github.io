@@ -152,26 +152,16 @@ h2.category ~ h2.category { margin-top: 48px; }
   .job { grid-template-columns: 1fr; gap: 4px; }
 }
 
-/* ---------- Projects list: thumbnail + lead line rows ---------- */
-.projects { margin-top: 8px; }
-.proj { position: relative; display: grid; grid-template-columns: 148px 1fr; gap: 22px; align-items: start;
-        padding: 22px 0; border-top: 1px solid var(--faint); }
-.proj:last-child { border-bottom: 1px solid var(--faint); }
-.proj .thumb { width: 148px; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: #f6f5f2;
-               display: flex; align-items: center; justify-content: center; }
-.proj .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s ease; }
-.proj .thumb .initial { font-size: 34px; font-weight: 700; color: #bbb; }
-.proj-lead { font-size: 13px; color: var(--muted); letter-spacing: .01em; margin-bottom: 2px; }
-.proj h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 700; }
+/* ---------- Projects list: grid of cards with a lead line ---------- */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.proj { position: relative; display: flex; flex-direction: column; padding: 20px 22px 22px;
+        border: 1px solid var(--faint); border-radius: 10px; transition: border-color .15s ease, background .15s ease; }
+.proj:hover { border-color: #c9c9c9; background: #fafafa; }
+.proj-lead { font-size: 13px; color: var(--muted); letter-spacing: .01em; margin-bottom: 6px; }
+.proj h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; font-weight: 700; }
 .prose .proj a.card-link, .proj a.card-link { color: var(--ink); text-decoration: none; }
-.proj a.card-link::after { content: ""; position: absolute; inset: 0; }
+.proj a.card-link::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .proj p { margin: 0; font-size: 15px; line-height: 1.6; color: #333; }
-.proj:hover h3 a { text-decoration: underline; text-underline-offset: 3px; }
-.proj:hover .thumb img { transform: scale(1.03); }
 .proj .demo { position: relative; z-index: 1; margin-left: 10px; color: var(--accent); text-decoration: none; }
 .proj .demo:hover { text-decoration: underline; }
-@media (max-width: 560px) {
-  .proj { grid-template-columns: 96px 1fr; gap: 14px; }
-  .proj .thumb { width: 96px; }
-  .proj h3 { font-size: 17px; }
-}
+@media (max-width: 600px) { .projects { grid-template-columns: 1fr; } }
