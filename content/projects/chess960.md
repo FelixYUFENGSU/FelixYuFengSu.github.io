@@ -5,7 +5,9 @@ summary: How much of a chess result is decided before the first move? Newton's m
 
 *Computational Statistics (NYU, Fall 2026), final project.*
 
-**Abstract.** White always moves first, and that head start shows up in the results. Drawing on roughly 1.2 million rated blitz games from the Lichess open database (September 2025), this study asks how much of a result is settled before the first move, and whether removing opening theory changes the answer. White's score is modelled as a logistic function of the rating gap, with one parameter for White's edge at equal ratings ($\alpha$) and one for the predictive strength of rating ($\beta$). The model is fitted by Newton's method, and its error bars come from the Fisher information, confirmed by parametric and nonparametric bootstraps. Comparing standard chess with Chess960, a variant that shuffles the back rank and so makes memorized openings useless, reveals that White's edge is unchanged (about 51.6% at equal ratings; $p = 0.58$), as is the draw rate. Rating, however, predicts the outcome about 33% more strongly in Chess960 ($\hat\beta = 0.476$ versus $0.359$; $p = 6.1\times10^{-135}$). Within Chess960, the 960 starting positions show no detectable differences in fairness. The apparent spread between positions matches pure noise (Cochran's $Q$, $p = 0.745$), and a hierarchical normal model, fitted with a collapsed Gibbs sampler roughly 622 times more efficient than the textbook version, bounds the true spread at $\tau < 0.038$. Even at that bound, 95% of positions give White an expected score within about $\pm 1.9$ percentage points of the average.
+**Abstract**
+
+White always moves first, and that head start shows up in the results. Drawing on roughly 1.2 million rated blitz games from the Lichess open database (September 2025), this study asks how much of a result is settled before the first move, and whether removing opening theory changes the answer. White's score is modelled as a logistic function of the rating gap, with one parameter for White's edge at equal ratings ($\alpha$) and one for the predictive strength of rating ($\beta$). The model is fitted by Newton's method, and its error bars come from the Fisher information, confirmed by parametric and nonparametric bootstraps. Comparing standard chess with Chess960, a variant that shuffles the back rank and so makes memorized openings useless, reveals that White's edge is unchanged (about 51.6% at equal ratings; $p = 0.58$), as is the draw rate. Rating, however, predicts the outcome about 33% more strongly in Chess960 ($\hat\beta = 0.476$ versus $0.359$; $p = 6.1\times10^{-135}$). Within Chess960, the 960 starting positions show no detectable differences in fairness. The apparent spread between positions matches pure noise (Cochran's $Q$, $p = 0.745$), and a hierarchical normal model, fitted with a collapsed Gibbs sampler roughly 622 times more efficient than the textbook version, bounds the true spread at $\tau < 0.038$. Even at that bound, 95% of positions give White an expected score within about $\pm 1.9$ percentage points of the average.
 
 ## 1. Introduction
 
@@ -15,13 +17,21 @@ Chess960, also known as Fischer Random, makes that question testable. Proposed b
 
 The analysis is organized around two questions, or *frames*.
 
-**Frame 1: What is opening theory worth?** The same model is fitted to standard chess and to Chess960, and three quantities are compared: White's edge at equal ratings, the predictive strength of rating, and the draw rate. The two variants differ systematically only in the opening, so any gap between them speaks to what theory does.
+**Frame 1: What is opening theory worth?**
 
-**Frame 2: Are all 960 starting positions fair?** Some Chess960 positions might favor White more than others. Here, White's edge is estimated position by position, and a hierarchical model then measures how widely the true edges are spread.
+The same model is fitted to standard chess and to Chess960, and three quantities are compared: White's edge at equal ratings, the predictive strength of rating, and the draw rate. The two variants differ systematically only in the opening, so any gap between them speaks to what theory does.
 
-**Related work.** Earlier analyses of Lichess Chess960 data reach opposite conclusions. Wiley (2022) identified a "best" position for White from raw win rates, without a significance test, whereas Molas (2023) compared positions pairwise with Bayesian tests on blitz games rated 1800--2100 and found that none stood out. Engines see real differences: Barthelemy (2025) evaluated all 960 positions with Stockfish, finding a mean advantage of about $+0.33$ pawns for White that varies from position to position, and Stump, Dorpalen-Barry, and Jain (n.d.) ran engine self-play across the full set. The link between White's score and the rating gap dates back to the Elo system (Elo 1978) and to Jeff Sonas's empirical work (Wikipedia contributors n.d.). Hierarchical Bayesian models have been applied to online chess by Gee et al. (2025), and Bayesian shrinkage to small samples of opening results by Lee (2021). This study adds three things: a rating-adjusted likelihood for each position, a direct estimate of the spread $\tau$ rather than a set of pairwise tests, and a single model applied to both variants.
+**Frame 2: Are all 960 starting positions fair?**
 
-**Methods.** The statistical toolkit comes from the course (Goodman 2026): maximum likelihood, Newton's method, Fisher information, the bootstrap (Efron 1979), likelihood-ratio tests (Wilks 1938), Gaussian hierarchical models and Markov chain Monte Carlo (MCMC). I implemented every estimator and sampler from scratch, then checked them against finite differences, simulated data with known parameters, SciPy's optimizer and an exact posterior.
+Some Chess960 positions might favor White more than others. Here, White's edge is estimated position by position, and a hierarchical model then measures how widely the true edges are spread.
+
+**Related work**
+
+Earlier analyses of Lichess Chess960 data reach opposite conclusions. Wiley (2022) identified a "best" position for White from raw win rates, without a significance test, whereas Molas (2023) compared positions pairwise with Bayesian tests on blitz games rated 1800--2100 and found that none stood out. Engines see real differences: Barthelemy (2025) evaluated all 960 positions with Stockfish, finding a mean advantage of about $+0.33$ pawns for White that varies from position to position, and Stump, Dorpalen-Barry, and Jain (n.d.) ran engine self-play across the full set. The link between White's score and the rating gap dates back to the Elo system (Elo 1978) and to Jeff Sonas's empirical work (Wikipedia contributors n.d.). Hierarchical Bayesian models have been applied to online chess by Gee et al. (2025), and Bayesian shrinkage to small samples of opening results by Lee (2021). This study adds three things: a rating-adjusted likelihood for each position, a direct estimate of the spread $\tau$ rather than a set of pairwise tests, and a single model applied to both variants.
+
+**Methods**
+
+The statistical toolkit comes from the course (Goodman 2026): maximum likelihood, Newton's method, Fisher information, the bootstrap (Efron 1979), likelihood-ratio tests (Wilks 1938), Gaussian hierarchical models and Markov chain Monte Carlo (MCMC). I implemented every estimator and sampler from scratch, then checked them against finite differences, simulated data with known parameters, SciPy's optimizer and an exact posterior.
 
 Section 2 describes the data, and Section 3 sets out the model and methods. Results for the two frames appear in Sections 4 and 5, followed by a simulation check in Section 6. Section 7 interprets the findings and their limitations, and Section 8 concludes.
 
@@ -29,17 +39,25 @@ Section 2 describes the data, and Section 3 sets out the model and methods. Re
 
 The games come from the Lichess open database, released on Hugging Face under a CC0 license (Lichess 2025a, 2025b). Only the header columns were downloaded: ratings, result, time control, termination, event and starting position. Move text was not needed. Both variants are drawn from the same month, September 2025.
 
-**Cleaning.** A game was kept if it was rated, finished normally or on time, and played between two players rated 1200 to 2200. Abandoned and unfinished games were discarded. To hold playing conditions fixed, the sample was then restricted to blitz using Lichess's own speed classes, which estimate a game's length as the base time plus 40 times the increment; blitz covers estimates from 180 to 479 seconds, or roughly 3 to 8 minutes. Each game is scored from White's side, 
+**Cleaning**
+
+A game was kept if it was rated, finished normally or on time, and played between two players rated 1200 to 2200. Abandoned and unfinished games were discarded. To hold playing conditions fixed, the sample was then restricted to blitz using Lichess's own speed classes, which estimate a game's length as the base time plus 40 times the increment; blitz covers estimates from 180 to 479 seconds, or roughly 3 to 8 minutes. Each game is scored from White's side, 
 
 $$y_i \in \{0, \tfrac12, 1\},$$
 
  for a loss, a draw or a win. In Chess960, the starting position is identified by White's back rank in the starting FEN, and all 960 positions occur in the data. A flag for tournament and Swiss events, taken from the event name, was also retained.
 
-**Sample sizes.** Lichess recorded 341,652 Chess960 games in September 2025. Cleaning left 295,838, of which 166,043 were blitz; these form the analysis set. Standard chess is far more popular, and two of the month's roughly 62 files (the first and one from the middle) were enough. After the same cleaning, they supply 1,032,822 blitz games, so the standard-chess error bars are very small.
+**Sample sizes**
 
-**A first look.** In the Chess960 sample, White wins 49.4% of games, 4.0% are drawn and Black wins 46.6%. White's average score is therefore $0.5137 \pm 0.0024$ (95% interval), about 11 standard errors above one half. That edge cannot be blamed on ratings: the mean rating gap is $+0.0$ points, with a standard deviation of 169 (Figure 10 in the appendix), so neither color tends to be the stronger player.
+Lichess recorded 341,652 Chess960 games in September 2025. Cleaning left 295,838, of which 166,043 were blitz; these form the analysis set. Standard chess is far more popular, and two of the month's roughly 62 files (the first and one from the middle) were enough. After the same cleaning, they supply 1,032,822 blitz games, so the standard-chess error bars are very small.
 
-**Are positions assigned at random?** Frame 2 assumes that Lichess deals out positions at random. Under that assumption, the number of games per position follows a $\text{Binomial}(n, 1/960)$ distribution with $n = 166{,}043$, which has mean 173 and standard deviation 13.1. The observed counts range from 128 to 215, with a median of 173 and a standard deviation of 14.0 (Figure 1). The fit is close, though not perfect. A chi-square goodness-of-fit test picks up slightly more spread than chance allows ($\chi^2 = 1081.0$, $\mathrm{df} = 959$, $p = 0.004$; dispersion ratio 1.13), and the excess has a clear source. Tournament and Swiss games behave exactly as random assignment predicts (dispersion 1.02, $p = 0.36$, 46,363 games), but casual games do not (dispersion 1.18, $p = 10^{-4}$, 119,680 games). Rematches, in which the same two players replay a position, are the likely cause, although player names were not downloaded and the explanation could not be verified. Section 7.3 considers what this means for Frame 2.
+**A first look**
+
+In the Chess960 sample, White wins 49.4% of games, 4.0% are drawn and Black wins 46.6%. White's average score is therefore $0.5137 \pm 0.0024$ (95% interval), about 11 standard errors above one half. That edge cannot be blamed on ratings: the mean rating gap is $+0.0$ points, with a standard deviation of 169 (Figure 10 in the appendix), so neither color tends to be the stronger player.
+
+**Are positions assigned at random?**
+
+Frame 2 assumes that Lichess deals out positions at random. Under that assumption, the number of games per position follows a $\text{Binomial}(n, 1/960)$ distribution with $n = 166{,}043$, which has mean 173 and standard deviation 13.1. The observed counts range from 128 to 215, with a median of 173 and a standard deviation of 14.0 (Figure 1). The fit is close, though not perfect. A chi-square goodness-of-fit test picks up slightly more spread than chance allows ($\chi^2 = 1081.0$, $\mathrm{df} = 959$, $p = 0.004$; dispersion ratio 1.13), and the excess has a clear source. Tournament and Swiss games behave exactly as random assignment predicts (dispersion 1.02, $p = 0.36$, 46,363 games), but casual games do not (dispersion 1.18, $p = 10^{-4}$, 119,680 games). Rematches, in which the same two players replay a position, are the likely cause, although player names were not downloaded and the explanation could not be verified. Section 7.3 considers what this means for Frame 2.
 
 ![Figure 1](/projects/chess960/02_games_per_position.png)
 
@@ -73,7 +91,9 @@ $$\theta_{k+1} = \theta_k - H(\theta_k)^{-1} \nabla \ell(\theta_k).$$
 
  For this model the curvature $-H$ does not depend on the outcomes $y_i$, which makes it exactly the Fisher information, the quantity behind this project's title. Iteration starts from $\theta_0 = (0,0)$ and stops once the gradient reaches round-off level. To guard against coding errors, the gradient and Hessian were checked against finite differences, the solver was shown to recover known parameters from simulated data, and its answer was compared with SciPy's BFGS optimizer.
 
-**Draws.** Scoring a draw as one half turns $\ell$ into a quasi-likelihood rather than a true likelihood. The estimates remain consistent, but the model-based error bars are no longer guaranteed. That concern is one reason for the nonparametric bootstrap described next: it resamples real games and is indifferent to how draws are scored.
+**Draws**
+
+Scoring a draw as one half turns $\ell$ into a quasi-likelihood rather than a true likelihood. The estimates remain consistent, but the model-based error bars are no longer guaranteed. That concern is one reason for the nonparametric bootstrap described next: it resamples real games and is indifferent to how draws are scored.
 
 ### 3.3 Uncertainty: Fisher information and bootstraps
 
@@ -121,7 +141,9 @@ $$\alpha_p \mid \mu, \tau, \text{data} \sim \mathcal N\!\Big( (1 - B_p)\,\hat\al
 
 ### 3.7 Sampling the posterior: textbook Gibbs and a collapsed sampler
 
-**Textbook Gibbs.** The standard sampler cycles through three exact conditional draws:
+**Textbook Gibbs**
+
+The standard sampler cycles through three exact conditional draws:
 
 - (a) each $\alpha_p$ from (3), given the current $\mu$ and $\tau$;
 
@@ -131,7 +153,9 @@ $$\alpha_p \mid \mu, \tau, \text{data} \sim \mathcal N\!\Big( (1 - B_p)\,\hat\al
 
 Although each step is exact, the steps are tightly coupled near $\tau = 0$. A small $\tau$ squeezes every $\alpha_p$ toward $\mu$ in step (a); the resulting $S$ in step (c) is small, and so is the next draw of $\tau$. The chain becomes trapped in the narrow neck of a funnel-shaped posterior, where it can move only in tiny steps. This behavior is a well-known weakness of hierarchical samplers (Neal 2003).
 
-**Collapsed sampler.** The remedy is to integrate out $\mu$ and every $\alpha_p$ before drawing $\tau$ (Liu 1994). Under (2), the raw estimates are marginally $\hat\alpha_p \sim \mathcal N(\mu, s_p^2 + \tau^2)$. Integrating $\mu$ out under its flat prior, with weights $w_p = 1/(s_p^2 + \tau^2)$ and weighted mean $\hat\mu_\tau = \sum_p w_p \hat\alpha_p / \sum_p w_p$, leaves 
+**Collapsed sampler**
+
+The remedy is to integrate out $\mu$ and every $\alpha_p$ before drawing $\tau$ (Liu 1994). Under (2), the raw estimates are marginally $\hat\alpha_p \sim \mathcal N(\mu, s_p^2 + \tau^2)$. Integrating $\mu$ out under its flat prior, with weights $w_p = 1/(s_p^2 + \tau^2)$ and weighted mean $\hat\mu_\tau = \sum_p w_p \hat\alpha_p / \sum_p w_p$, leaves 
 
 $$p(\tau \mid \text{data}) \;\propto\; \Big(\sum_p w_p\Big)^{-1/2} \prod_p w_p^{1/2}\,
   \exp\!\Big( -\tfrac12 \sum_p w_p (\hat\alpha_p - \hat\mu_\tau)^2 \Big), \qquad \tau \ge 0.
@@ -139,7 +163,9 @@ $$p(\tau \mid \text{data}) \;\propto\; \Big(\sum_p w_p\Big)^{-1/2} \prod_p w_p^{
 
  This density has no standard form, so $\tau$ is updated by a Metropolis step: a random walk with step size 0.02, reflected at zero. Then $\mu \mid \tau \sim \mathcal N(\hat\mu_\tau, 1/\sum_p w_p)$ and each $\alpha_p$ from (3) are drawn exactly. Since $\tau$ now depends on the data directly and never on the squeezed $\alpha_p$, the trap disappears. Because $\tau$ is a single number, (4) can also be evaluated on a fine grid and normalized, giving an exact posterior against which both samplers can be checked.
 
-**Diagnostics.** Each sampler was run as four chains, started at $\tau_0 = 0.001, 0.05, 0.1$ and $0.3$, for 50,000 iterations with 5,000 discarded as burn-in. Efficiency is measured by the effective sample size (ESS), computed from the chains' autocorrelation. Agreement between chains is measured by the Gelman--Rubin statistic $\hat R$, which compares between-chain and within-chain variance and should be close to 1 (Gelman and Rubin 1992).
+**Diagnostics**
+
+Each sampler was run as four chains, started at $\tau_0 = 0.001, 0.05, 0.1$ and $0.3$, for 50,000 iterations with 5,000 discarded as burn-in. Efficiency is measured by the effective sample size (ESS), computed from the chains' autocorrelation. Agreement between chains is measured by the Gelman--Rubin statistic $\hat R$, which compares between-chain and within-chain variance and should be close to 1 (Gelman and Rubin 1992).
 
 ### 3.8 A simulated all-equal world
 
@@ -193,11 +219,17 @@ Table 2 and Figure 4 set the same model, fitted to 1,032,822 standard blitz ga
 
 *Figure 4. Estimates of $\alpha$ (left) and $\beta$ (right) for each variant, with 95% Fisher intervals. The dashed lines mark no White edge ($\alpha = 0$) and the Elo slope ($\beta = 0.576$).*
 
-**White's edge does not change.** The intercepts, 0.062 for Chess960 and 0.065 for standard chess, have almost completely overlapping intervals; the Chess960 interval is wider only because the sample is smaller. Translated into score, White makes 51.56% and 51.63% at equal ratings. A likelihood-ratio test of a shared $\alpha$ finds no evidence of a difference ($\Lambda = 0.31$, $\mathrm{df} = 1$, $p = 0.58$). Whatever the first move is worth, opening theory is not where that value comes from.
+**White's edge does not change**
 
-**Rating matters more without theory.** The slopes tell a different story. In Chess960, $\hat\beta= 0.476$; in standard chess, it is only 0.359. Rating is thus about 33% more predictive when theory is removed (ratio 1.33). The intervals lie far apart, and the likelihood-ratio test of a shared $\beta$ leaves no doubt ($\Lambda = 611.2$, $\mathrm{df} = 1$, $p = 6.1\times10^{-135}$; Wald $z = 24.4$). This was the least expected result of the study.
+The intercepts, 0.062 for Chess960 and 0.065 for standard chess, have almost completely overlapping intervals; the Chess960 interval is wider only because the sample is smaller. Translated into score, White makes 51.56% and 51.63% at equal ratings. A likelihood-ratio test of a shared $\alpha$ finds no evidence of a difference ($\Lambda = 0.31$, $\mathrm{df} = 1$, $p = 0.58$). Whatever the first move is worth, opening theory is not where that value comes from.
 
-**Draws are just as rare.** At this level of blitz, only 4.03% of Chess960 games and 4.12% of standard games are drawn (Figure 5). The gap is not significant at the 5% level ($z \approx 1.8$, $p \approx 0.07$), and at 0.09 percentage points it would be negligible even if real. Win and loss shares are almost identical too.
+**Rating matters more without theory**
+
+The slopes tell a different story. In Chess960, $\hat\beta= 0.476$; in standard chess, it is only 0.359. Rating is thus about 33% more predictive when theory is removed (ratio 1.33). The intervals lie far apart, and the likelihood-ratio test of a shared $\beta$ leaves no doubt ($\Lambda = 611.2$, $\mathrm{df} = 1$, $p = 6.1\times10^{-135}$; Wald $z = 24.4$). This was the least expected result of the study.
+
+**Draws are just as rare**
+
+At this level of blitz, only 4.03% of Chess960 games and 4.12% of standard games are drawn (Figure 5). The gap is not significant at the 5% level ($z \approx 1.8$, $p \approx 0.07$), and at 0.09 percentage points it would be negligible even if real. Win and loss shares are almost identical too.
 
 ![Figure 5](/projects/chess960/05_outcomes.png)
 
@@ -280,15 +312,25 @@ At first sight, this study's null result for Frame 2 seems to clash with engine
 
 ### 7.3 Limitations
 
-**Selection.** Players who choose Chess960 may differ from those who stick to standard chess. Lichess also keeps separate rating pools for the two variants, so a 1600 in one is not necessarily a 1600 in the other. Frame 1 therefore compares two somewhat different populations, not merely two versions of the game. Following the same players across both variants would resolve this, but it requires player identities, which were not part of the download.
+**Selection**
 
-**Rematches.** Games within a position are not fully independent. In casual games, positions are repeated more often than random assignment predicts (dispersion 1.18), most likely because of rematches between the same two players. Treating such games as independent makes each position's standard error slightly too small, which biases the analysis toward finding differences between positions. Since none were found, the Frame 2 conclusion survives this bias.
+Players who choose Chess960 may differ from those who stick to standard chess. Lichess also keeps separate rating pools for the two variants, so a 1600 in one is not necessarily a 1600 in the other. Frame 1 therefore compares two somewhat different populations, not merely two versions of the game. Following the same players across both variants would resolve this, but it requires player identities, which were not part of the download.
 
-**Draws as half a point.** Scoring a draw as one half turns the Bernoulli likelihood into a quasi-likelihood. The nonparametric bootstrap agrees with the Fisher error bars, so the approximation causes no visible harm here. An ordered logistic model with a separate draw outcome would be a natural extension.
+**Rematches**
 
-**Approximations in Frame 2.** The hierarchical model treats each $\hat\alpha_p$ as normal with a known standard error, an approximation that leans on the central limit theorem with about 173 games per position. The slope was also held fixed when fitting per-position edges; its standard error of 0.004 is negligible next to per-position standard errors of about 0.16.
+Games within a position are not fully independent. In casual games, positions are repeated more often than random assignment predicts (dispersion 1.18), most likely because of rematches between the same two players. Treating such games as independent makes each position's standard error slightly too small, which biases the analysis toward finding differences between positions. Since none were found, the Frame 2 conclusion survives this bias.
 
-**Scope.** The results come from a single month, a single time control and a single rating window (blitz, 1200--2200), and the standard-chess sample covers only 2 of about 62 files. Whether they hold for classical chess or for elite players remains to be tested.
+**Draws as half a point**
+
+Scoring a draw as one half turns the Bernoulli likelihood into a quasi-likelihood. The nonparametric bootstrap agrees with the Fisher error bars, so the approximation causes no visible harm here. An ordered logistic model with a separate draw outcome would be a natural extension.
+
+**Approximations in Frame 2**
+
+The hierarchical model treats each $\hat\alpha_p$ as normal with a known standard error, an approximation that leans on the central limit theorem with about 173 games per position. The slope was also held fixed when fitting per-position edges; its standard error of 0.004 is negligible next to per-position standard errors of about 0.16.
+
+**Scope**
+
+The results come from a single month, a single time control and a single rating window (blitz, 1200--2200), and the standard-chess sample covers only 2 of about 62 files. Whether they hold for classical chess or for elite players remains to be tested.
 
 ## 8. Conclusion
 
